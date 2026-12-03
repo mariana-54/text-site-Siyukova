@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Паспорт рабочего места — Динамическая версия</title>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Статическая версия</a> |
+      <a href="dynamic.html">Динамическая версия</a> |
+      <a href="reports/pr1.html">Отчёт по ПР № 1</a>
+    </nav>
+    <h1>Паспорт рабочего места</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Параметры системы</h2>
+      <table>
+        <caption>Основные характеристики компьютера 3-Y-301-PC-09</caption>
+        <thead>
+          <tr><th>Параметр</th><th>Значение</th></tr>
+        </thead>
+        <tbody id="params-table"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Устройства</h2>
+      <table>
+        <caption>Аппаратное обеспечение рабочего места</caption>
+        <thead>
+          <tr><th>Устройство</th><th>Группа</th></tr>
+        </thead>
+        <tbody id="devices-table"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Программные средства</h2>
+      <table>
+        <caption>Установленное и используемое ПО</caption>
+        <thead>
+          <tr><th>Программа</th><th>Вид ПО</th><th>Назначение</th></tr>
+        </thead>
+        <tbody id="software-table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    fetch("data/workstation.json")
+      .then(response => response.json())
+      .then(data => {
+        const paramsBody = document.getElementById("params-table");
+        data.params.forEach(item => {
+          const row = paramsBody.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.value;
+        });
+
+        const devicesBody = document.getElementById("devices-table");
+        data.devices.forEach(item => {
+          const row = devicesBody.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.group;
+        });
+
+        const softwareBody = document.getElementById("software-table");
+        data.software.forEach(item => {
+          const row = softwareBody.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.type;
+          row.insertCell().textContent = item.purpose;
+        });
+      });
+  </script>
+</body>
+</html>
